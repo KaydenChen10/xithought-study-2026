@@ -1916,6 +1916,10 @@
 
   async function syncLearningData() {
     if (state.syncInFlight || !location.protocol.startsWith("http")) return;
+    if (location.hostname.endsWith("github.io")) {
+      updateSyncStatus("offline", "固定云端版：记录保存在当前浏览器");
+      return;
+    }
     state.syncInFlight = true;
     updateSyncStatus("syncing", "电脑同步：正在合并…");
     const controller = new AbortController();

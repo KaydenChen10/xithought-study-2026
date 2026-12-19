@@ -1,10 +1,10 @@
-const CACHE_NAME = "xi-study-2627-v2";
+const CACHE_NAME = "xi-study-2627-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./styles.css?v=2",
-  "./app.js?v=2",
-  "./questions.js?v=2",
+  "./styles.css?v=3",
+  "./app.js?v=3",
+  "./questions.js?v=3",
   "./manifest.webmanifest",
   "./icon.svg",
   "./icon-192.png",
