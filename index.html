@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#a83a2f">
+  <meta name="description" content="习思想期末复习背诵与默写练习">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="习思想背诵室">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=2">
+  <title>习思想 · 背诵室</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" id="brandButton" type="button" aria-label="回到第一题">
+        <span class="brand-seal" aria-hidden="true">习</span>
+        <span class="brand-copy">
+          <strong>习思想 · 背诵室</strong>
+          <small>2026—2027 第1学期</small>
+        </span>
+      </button>
+      <div class="topbar-actions">
+        <button class="status-pill" id="apiStatusButton" type="button" aria-label="打开 AI 设置">
+          <span class="status-dot" id="apiStatusDot"></span>
+          <span id="apiStatusText">AI 未配置</span>
+        </button>
+        <button class="icon-button history-icon-button" id="historyButton" type="button" aria-label="查看错题历史" title="错题历史">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5M12 7v5l3 2"/></svg>
+          <span class="history-badge" id="historyBadge" hidden>0</span>
+        </button>
+        <button class="icon-button" id="settingsButton" type="button" aria-label="设置" title="设置">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21h-4v-.08A1.7 1.7 0 0 0 9 19.37a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.63 15 1.7 1.7 0 0 0 3.08 14H3v-4h.08A1.7 1.7 0 0 0 4.63 9a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.63 1.7 1.7 0 0 0 10 3.08V3h4v.08A1.7 1.7 0 0 0 15 4.63a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.37 9 1.7 1.7 0 0 0 20.92 10H21v4h-.08A1.7 1.7 0 0 0 19.4 15Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="study-column" aria-live="polite">
+        <article class="question-sheet" id="questionSheet">
+          <div class="question-topline">
+            <div class="eyebrow-row">
+              <span class="type-badge" id="typeBadge">名词解释</span>
+              <span class="number-badge" id="numberBadge">第 1 题</span>
+              <span class="score-badge" id="scoreBadge">5 分</span>
+            </div>
+            <button class="favorite-button" id="favoriteButton" type="button" aria-pressed="false" title="收藏本题">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.77 5.61 6.19.9-4.48 4.37 1.06 6.17L12 17.14l-5.54 2.91 1.06-6.17-4.48-4.37 6.19-.9L12 3Z"/></svg>
+              <span id="favoriteText">收藏</span>
+            </button>
+          </div>
+          <h1 id="questionPrompt">毛泽东思想</h1>
+          <p class="question-note" id="questionNote">名词解释 · 建议按要点完整复述</p>
+        </article>
+
+        <section class="answer-card" id="answerCard">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">REFERENCE</span>
+              <h2>参考答案</h2>
+            </div>
+            <div class="answer-actions">
+              <button class="text-button" id="toggleAnswerButton" type="button">遮住</button>
+            </div>
+          </div>
+          <div class="answer-content" id="answerContent"></div>
+          <div class="answer-mask" id="answerMask" hidden>
+            <div class="mask-icon" aria-hidden="true">目</div>
+            <strong>答案已遮住</strong>
+            <p>先完整背一遍，再点击“显示答案”核对。</p>
+            <button class="secondary-button compact" id="showAnswerButton" type="button">显示答案</button>
+          </div>
+        </section>
+
+        <section class="practice-card">
+          <div class="practice-heading">
+            <div>
+              <span class="section-kicker">PRACTICE</span>
+              <h2>开始检查</h2>
+            </div>
+            <div class="practice-heading-tools">
+              <span class="practice-hint">AI 只依据本题参考答案批改</span>
+              <button class="exam-launch-button" id="examButton" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h5M8 16h7"/></svg>
+                <span>模拟考试 <strong>5题</strong></span>
+              </button>
+              <button class="history-inline-button" id="historyInlineButton" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5M12 7v5l3 2"/></svg>
+                <span>历史 <strong id="historyInlineCount">0</strong></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="practice-question-context">
+            <span>当前题目</span>
+            <strong id="practiceQuestionPrompt">毛泽东思想</strong>
+          </div>
+
+          <div class="write-area" id="writePanel">
+            <label class="field-label" for="writeInput">默写内容</label>
+            <textarea id="writeInput" rows="7" placeholder="在这里凭记忆写出答案，不用纠结核对格式……"></textarea>
+            <div class="panel-footer">
+              <span class="character-count" id="writeCount">0 字</span>
+              <button class="primary-button" id="gradeWriteButton" type="button">
+                <span>提交 AI 批改</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="feedback-card" id="feedbackCard" hidden>
+          <div class="feedback-loading" id="feedbackLoading" hidden>
+            <span class="spinner"></span>
+            <div><strong>AI 正在逐点核对</strong><p>通常需要 10–30 秒，最长等待 90 秒……</p></div>
+          </div>
+          <div id="feedbackContent"></div>
+        </section>
+
+        <nav class="question-pager" aria-label="上一题下一题">
+          <button class="pager-button" id="prevQuestionButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            <span>上一题</span>
+          </button>
+          <button class="pager-button next" id="nextQuestionButton" type="button">
+            <span>下一题</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </nav>
+      </section>
+
+      <aside class="bank-sidebar" id="bankSidebar" aria-label="题库">
+        <div class="bank-header">
+          <div>
+            <span class="section-kicker">QUESTION BANK</span>
+            <h2>选择题号</h2>
+          </div>
+          <button class="icon-button close-drawer" id="closeDrawerButton" type="button" aria-label="关闭题库">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <div class="bank-stats">
+          <span><strong>16</strong> 名词</span>
+          <span><strong>15</strong> 简答</span>
+          <span><strong>7</strong> 论述</span>
+        </div>
+        <div class="category-tabs" role="tablist" aria-label="题目类型">
+          <button class="category-tab active" data-category="term" type="button" role="tab">名词解释</button>
+          <button class="category-tab" data-category="short" type="button" role="tab">简答题</button>
+          <button class="category-tab" data-category="essay" type="button" role="tab">论述题</button>
+        </div>
+        <div class="bank-tools">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input id="questionSearch" type="search" placeholder="搜索题干" autocomplete="off">
+          </label>
+          <button class="favorite-filter" id="favoriteFilter" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.77 5.61 6.19.9-4.48 4.37 1.06 6.17L12 17.14l-5.54 2.91 1.06-6.17-4.48-4.37 6.19-.9L12 3Z"/></svg>
+          </button>
+        </div>
+        <div class="question-list" id="questionList"></div>
+        <div class="bank-empty" id="bankEmpty" hidden>这个分类下没有匹配的题目。</div>
+        <p class="bank-footnote">学习记录仅保存在本机浏览器</p>
+      </aside>
+    </main>
+  </div>
+
+  <button class="install-app-button" id="installAppButton" type="button" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>
+    <span>安装到手机桌面</span>
+  </button>
+
+  <button class="open-bank-button" id="openBankButton" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 4v16M13 9h3M13 13h3"/></svg>
+    <span>题库</span>
+  </button>
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+  <dialog class="settings-dialog" id="settingsDialog">
+    <form method="dialog" class="dialog-card" id="settingsForm">
+      <div class="dialog-header">
+        <div>
+          <span class="section-kicker">DEEPSEEK</span>
+          <h2>AI 批改设置</h2>
+        </div>
+        <button class="icon-button" id="closeSettingsButton" type="button" aria-label="关闭设置">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <p class="dialog-intro">填入 DeepSeek API Key 后，默写和背诵内容才会发送给 AI 批改。</p>
+      <label class="field-label" for="apiKeyInput">DeepSeek API Key</label>
+      <div class="password-field">
+        <input id="apiKeyInput" type="password" placeholder="sk-..." autocomplete="off" spellcheck="false">
+        <button class="icon-button" id="toggleKeyVisibility" type="button" aria-label="显示或隐藏密钥">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+        </button>
+      </div>
+      <p class="save-state" id="keySaveState">Key 仅保存在这台设备的浏览器中</p>
+      <div class="privacy-note">
+        <strong>连接方式</strong>
+        <span>浏览器直接请求 <code>api.deepseek.com</code>，不经过额外服务器。</span>
+      </div>
+      <div class="dialog-actions">
+        <button class="danger-text-button" id="clearKeyButton" type="button">清除 Key</button>
+        <div>
+          <button class="secondary-button" id="testKeyButton" type="button">测试连接</button>
+          <button class="primary-button" id="saveKeyButton" type="button">保存设置</button>
+        </div>
+      </div>
+      <p class="connection-result" id="connectionResult"></p>
+    </form>
+  </dialog>
+
+  <dialog class="exam-dialog" id="examDialog">
+    <div class="exam-shell">
+      <div class="exam-header">
+        <div>
+          <span class="section-kicker">MOCK EXAM</span>
+          <h2 id="examDialogTitle">5 题模拟考试</h2>
+        </div>
+        <button class="icon-button" id="closeExamButton" type="button" aria-label="关闭模拟考试">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <section class="exam-home" id="examHome">
+        <div class="exam-intro-card">
+          <div class="exam-seal" aria-hidden="true">试</div>
+          <div class="exam-intro-copy">
+            <span class="section-kicker">ONE ROUND · FIVE QUESTIONS</span>
+            <h3>一次 5 题，逐题作答</h3>
+            <p>2 道名词解释、2 道简答题、1 道论述题。提交后 AI 批改并展示标红解析，再进入下一题。</p>
+            <div class="exam-rule-row">
+              <span>每题独立计分</span><span>共 40 分</span><span>低分题优先，兼顾题库覆盖</span><span id="examCoverageStat">题库覆盖 0 / 38</span>
+            </div>
+          </div>
+          <button class="primary-button exam-start-button" id="startExamButton" type="button">开始本轮考试</button>
+        </div>
+
+        <div class="exam-resume-card" id="resumeExamCard" hidden>
+          <div><strong>有一轮考试尚未完成</strong><p id="resumeExamText">上次进度已保存。</p></div>
+          <button class="secondary-button compact" id="resumeExamButton" type="button">继续考试</button>
+        </div>
+
+        <div class="exam-history-heading">
+          <div><span class="section-kicker">EXAM HISTORY</span><h3>考试记录</h3></div>
+          <span id="examHistoryCount">0 轮</span>
+        </div>
+        <div class="exam-history-list" id="examHistoryList"></div>
+      </section>
+
+      <section class="exam-session" id="examSession" hidden>
+        <div class="exam-progress-wrap">
+          <div class="exam-progress-label">
+            <span id="examProgressText">第 1 / 5 题</span>
+            <span id="examProgressPercent">0%</span>
+          </div>
+          <div class="exam-progress-track"><i id="examProgressBar"></i></div>
+          <button class="text-button exam-abandon-button" id="abandonExamButton" type="button">退出本轮</button>
+        </div>
+
+        <article class="exam-question-card">
+          <div class="exam-question-meta">
+            <span id="examQuestionType">名词解释</span>
+            <span id="examQuestionNumber">第 1 题</span>
+          </div>
+          <h3 id="examQuestionPrompt">题目</h3>
+        </article>
+
+        <div class="exam-answer-area" id="examAnswerArea">
+          <label class="field-label" for="examAnswerInput">作答区</label>
+          <textarea id="examAnswerInput" rows="9" placeholder="在这里作答，提交后 AI 会严格逐点批改……"></textarea>
+          <div class="exam-answer-footer">
+            <span class="character-count" id="examAnswerCount">0 字</span>
+            <button class="primary-button" id="examSubmitButton" type="button">提交本题并批改</button>
+          </div>
+        </div>
+
+        <div class="exam-loading" id="examLoading" hidden>
+          <span class="spinner"></span>
+          <div><strong>AI 正在批改本题</strong><p>通常需要 10–30 秒，最长等待 90 秒……</p></div>
+        </div>
+
+        <div class="exam-analysis" id="examAnalysis" hidden></div>
+        <div class="exam-next-row" id="examNextRow" hidden>
+          <button class="primary-button" id="examNextButton" type="button">进入下一题</button>
+        </div>
+      </section>
+
+      <section class="exam-summary" id="examSummary" hidden></section>
+    </div>
+  </dialog>
+
+  <dialog class="settings-dialog history-dialog" id="historyDialog">
+    <div class="dialog-card history-dialog-card">
+      <div class="dialog-header">
+        <div>
+          <span class="section-kicker">REVIEW HISTORY</span>
+          <h2 id="historyDialogTitle">错题历史</h2>
+        </div>
+        <button class="icon-button" id="closeHistoryButton" type="button" aria-label="关闭历史记录">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="history-tabs" role="tablist" aria-label="历史记录范围">
+        <button class="history-tab active" data-history-scope="current" type="button" role="tab">
+          本题历史 <span id="currentHistoryTabCount">0</span>
+        </button>
+        <button class="history-tab" data-history-scope="all" type="button" role="tab">
+          全部记录 <span id="allHistoryTabCount">0</span>
+        </button>
+      </div>
+      <div class="history-summary" id="historySummary"></div>
+      <div class="history-list" id="historyList"></div>
+      <div class="history-backup-actions">
+        <button class="secondary-button compact" id="exportBackupButton" type="button">导出学习记录</button>
+        <button class="secondary-button compact" id="importBackupButton" type="button">导入备份</button>
+        <input id="importBackupInput" type="file" accept=".json,application/json" hidden>
+      </div>
+      <div class="sync-state" id="syncState">
+        <span class="sync-state-dot" id="syncStateDot"></span>
+        <span id="syncStateText">电脑同步：检查中…</span>
+      </div>
+      <div class="history-actions">
+        <button class="danger-text-button" id="clearCurrentHistoryButton" type="button">清空本题历史</button>
+        <button class="danger-text-button" id="clearAllHistoryButton" type="button">清空全部历史</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="questions.js?v=2"></script>
+  <script src="app.js?v=2"></script>
+</body>
+</html>

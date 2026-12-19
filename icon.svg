@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#a83a2f"/>
+  <rect x="36" y="36" width="440" height="440" rx="88" fill="none" stroke="#e0be80" stroke-opacity=".7" stroke-width="6"/>
+  <text x="256" y="300" text-anchor="middle" font-family="Microsoft YaHei, SimHei, serif" font-size="246" font-weight="700" fill="#fff9ee">习</text>
+  <text x="256" y="405" text-anchor="middle" font-family="Arial, sans-serif" font-size="38" font-weight="600" letter-spacing="5" fill="#f2dcb4">STUDY</text>
+</svg>

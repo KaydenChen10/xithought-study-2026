@@ -1,0 +1,17 @@
+{
+  "name": "习思想 · 背诵室",
+  "short_name": "习思想背诵",
+  "description": "2026-2027第1学期习思想期末名词解释、简答题、论述题背诵与默写 AI 检查",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ece9e1",
+  "theme_color": "#a83a2f",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "categories": ["education", "productivity"]
+}
