@@ -51,6 +51,15 @@
   const savedActive = readText(STORAGE.active, QUESTIONS[0]?.id || "");
   const initialQuestion = QUESTIONS.find((q) => q.id === savedActive) || QUESTIONS[0];
 
+  // Reuse the API key from the previous edition on the same fixed site, without carrying over old question history.
+  if (!readText(STORAGE.apiKey, "")) {
+    const legacyApiKey = readText("xi2627.deepseekKey.v1", "");
+    if (legacyApiKey) {
+      writeText(STORAGE.apiKey, legacyApiKey);
+      try { localStorage.removeItem("xi2627.deepseekKey.v1"); } catch (_) { /* noop */ }
+    }
+  }
+
   const state = {
     activeId: initialQuestion?.id || "",
     category: initialQuestion?.type || "term",
