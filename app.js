@@ -3,14 +3,14 @@
 
   const QUESTIONS = Array.isArray(window.QUESTION_BANK) ? window.QUESTION_BANK : [];
   const STORAGE = {
-    active: "xi2627.activeQuestion.v1",
-    favorites: "xi2627.favorites.v1",
-    results: "xi2627.results.v1",
-    attempts: "xi2627.attempts.v1",
-    drafts: "xi2627.drafts.v1",
-    exams: "xi2627.exams.v1",
-    examSession: "xi2627.examSession.v1",
-    apiKey: "xi2627.deepseekKey.v1"
+    active: "xigai26.activeQuestion.v1",
+    favorites: "xigai26.favorites.v1",
+    results: "xigai26.results.v1",
+    attempts: "xigai26.attempts.v1",
+    drafts: "xigai26.drafts.v1",
+    exams: "xigai26.exams.v1",
+    examSession: "xigai26.examSession.v1",
+    apiKey: "xigai26.deepseekKey.v1"
   };
   const DEEPSEEK_ENDPOINT = "https://api.deepseek.com/chat/completions";
   const DEEPSEEK_MODELS_ENDPOINT = "https://api.deepseek.com/models";
@@ -1038,7 +1038,7 @@
   function buildGradingMessages(question, studentText, mode) {
     const reference = question.answer.map((paragraph, index) => `${index + 1}. ${paragraph}`).join("\n");
     const system = [
-      "你是一名严谨、耐心的“习思想”期末背诵批改老师。",
+      "你是一名严谨、耐心的“习概”期末背诵批改老师。",
       "你的唯一任务是依据给定参考答案，检查学生默写或模拟考试作答的准确度。不要扩展材料分析，不要引入参考答案之外的新论点。",
       "学生文字输入可能包含错别字、重复、语气词或口语化表达。请先做忠实整理：删除无意义重复，修正明显错别字，但不得替学生补写未说出的观点。",
       "本次必须使用严格逐点评分，不得因为学生大意接近就放过。把参考答案拆成最小的独立语义单元，逐字、逐词、逐分句核对。",
@@ -1735,7 +1735,7 @@
     const link = document.createElement("a");
     const date = new Date().toISOString().slice(0, 10);
     link.href = url;
-    link.download = `习思想学习记录-2026-2027-${date}.json`;
+    link.download = `习概学习记录-2026秋-${date}.json`;
     document.body.append(link);
     link.click();
     link.remove();
