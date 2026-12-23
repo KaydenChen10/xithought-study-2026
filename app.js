@@ -3,14 +3,14 @@
 
   const QUESTIONS = Array.isArray(window.QUESTION_BANK) ? window.QUESTION_BANK : [];
   const STORAGE = {
-    active: "xigai26.activeQuestion.v1",
-    favorites: "xigai26.favorites.v1",
-    results: "xigai26.results.v1",
-    attempts: "xigai26.attempts.v1",
-    drafts: "xigai26.drafts.v1",
-    exams: "xigai26.exams.v1",
-    examSession: "xigai26.examSession.v1",
-    apiKey: "xigai26.deepseekKey.v1"
+    active: "xinsixiang27.activeQuestion.v1",
+    favorites: "xinsixiang27.favorites.v1",
+    results: "xinsixiang27.results.v1",
+    attempts: "xinsixiang27.attempts.v1",
+    drafts: "xinsixiang27.drafts.v1",
+    exams: "xinsixiang27.exams.v1",
+    examSession: "xinsixiang27.examSession.v1",
+    apiKey: "xinsixiang27.deepseekKey.v1"
   };
   const DEEPSEEK_ENDPOINT = "https://api.deepseek.com/chat/completions";
   const DEEPSEEK_MODELS_ENDPOINT = "https://api.deepseek.com/models";
@@ -53,10 +53,10 @@
 
   // Reuse the API key from the previous edition on the same fixed site, without carrying over old question history.
   if (!readText(STORAGE.apiKey, "")) {
-    const legacyApiKey = readText("xi2627.deepseekKey.v1", "");
+    const legacyApiKey = readText("xigai26.deepseekKey.v1", "") || readText("xi2627.deepseekKey.v1", "");
     if (legacyApiKey) {
       writeText(STORAGE.apiKey, legacyApiKey);
-      try { localStorage.removeItem("xi2627.deepseekKey.v1"); } catch (_) { /* noop */ }
+      try { localStorage.removeItem("xigai26.deepseekKey.v1"); localStorage.removeItem("xi2627.deepseekKey.v1"); } catch (_) { /* noop */ }
     }
   }
 
@@ -1744,7 +1744,7 @@
     const link = document.createElement("a");
     const date = new Date().toISOString().slice(0, 10);
     link.href = url;
-    link.download = `习概学习记录-2026秋-${date}.json`;
+    link.download = `习概学习记录-2026-2027-1-${date}.json`;
     document.body.append(link);
     link.click();
     link.remove();
